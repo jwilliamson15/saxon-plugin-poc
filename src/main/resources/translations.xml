@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<translations>
+    <term>
+        <source>units</source>
+        <target>pieces</target>
+    </term>
+    <term>
+        <source>items</source>
+        <target>articles</target>
+    </term>
+</translations>

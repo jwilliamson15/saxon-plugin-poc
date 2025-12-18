@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'common'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'net.sf.saxon:Saxon-HE:12.3'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'SaxonPluginApplication'
+}
+
+tasks.register('runTransformation', JavaExec) {
+    group = 'application'
+    description = 'Run the Saxon Plugin POC'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'SaxonPluginApplication'
+
+    workingDir = projectDir
+}
+
+tasks.register('copyResources', Copy) {
+    from 'src/main/resources'
+    into 'build/resources/main'
+}
+
+runTransformation.dependsOn copyResources
+run.dependsOn copyResources
+
+clean {
+    delete 'output.xml'
+}
+
+test {
+    useJUnitPlatform()
+}
